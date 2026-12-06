@@ -1,0 +1,15 @@
+[Unit]
+Description=Meteo station RS-485 reader and Proxmox forwarder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/meteo/src/meteo_daemon.py
+WorkingDirectory=/opt/meteo/src
+Restart=on-failure
+RestartSec=5
+User=meteo
+
+[Install]
+WantedBy=multi-user.target

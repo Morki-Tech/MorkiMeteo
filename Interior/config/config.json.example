@@ -1,0 +1,9 @@
+{
+  "serial_port": "/dev/ttyUSB0",
+  "baud_rate": 9600,
+  "api_url": "http://proxmox-vm.intern/api/readings",
+  "api_token": "CHANGE_ME_LONG_RANDOM_TOKEN",
+  "request_timeout_seconds": 5,
+  "queue_db_path": "/var/lib/meteo/queue.db",
+  "retry_interval_seconds": 30
+}

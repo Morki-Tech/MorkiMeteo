@@ -1,0 +1,4 @@
+#!/bin/bash
+# Thin dispatcher: forwards whatever was typed after `meteo` to the
+# real Python CLI. Lives at /usr/local/bin/meteo once installed.
+exec python3 /opt/meteo/src/meteo_cli.py "$@"
