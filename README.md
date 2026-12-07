@@ -100,6 +100,7 @@ RS-485 run to the Raspberry Pi.
   outages, and forwards them to Proxmox over HTTP
 - Runs headless (CLI-only Debian/Raspberry Pi OS), managed by systemd
 - Static internal IP, wired Ethernet to the school's switch
+#### For Installation, check Readme.md on the [`interior/`](./interior) Folder
 
 ### Proxmox backend
 - A VM or LXC container hosts:
