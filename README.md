@@ -22,25 +22,25 @@ subdomain (e.g. `weather.school.com`).
 ## Architecture
 
 ```
-┌───────────────────────────────┐        ┌──────────────────────────┐
-│  Anemometer (tower top)        │        │  ENS160 + AHT21           │
-│  KY-024 Hall sensor (wind, DO) │        │  in their own waterproof, │
-│  ~10m+ cable down to the S3    │        │  ventilated radiation     │
-└───────────────┬────────────────┘        │  shield box, right next  │
-                │                          │  to the ESP32-S3 box     │
+┌────────────────────────────────┐         ┌──────────────────────────┐
+│  Anemometer (tower top)        │         │  ENS160 + AHT21          │
+│  KY-024 Hall sensor (wind, DO) │         │  in their own waterproof,│
+│  ~10m+ cable down to the S3    │         │  ventilated radiation    │
+└───────────────┬────────────────┘         │  shield box, right next  │
+                                           │  to the ESP32-S3 box     │
                 │                          └─────────────┬────────────┘
                 │   shielded twisted pair,                │ I2C (local,
                 │   pull-up + divider (5V→3.3V),          │ short wires)
                 │   software debounce                     │
                 ▼                                         ▼
-┌──────────────────────────────────────────────────────────────────┐
+┌────────────────────────────────────────────────────────────────────┐
 │  ESP32-S3 (tower, sealed enclosure)                                │
 │  reads the anemometer (long cable), the I2C sensor (local),        │
 │  and the KY-003 rain gauge (local GPIO) — merges all three into    │
-│  one packet                                                         │
+│  one packet                                                        │
 └───────────────────────────────┬────────────────────────────────────┘
-                                 │ RS-485 (long run, tower → room)
-                                 ▼
+                                │ RS-485 (long run, tower → room)
+                                ▼
 ┌─────────────────────┐
 │  Small server room    │
 │  Raspberry Pi 4B      │
@@ -142,14 +142,14 @@ meteo retention on/off/status  # toggle the 30-day data retention email
 ```
 interior/   Raspberry Pi code — reads RS-485, forwards to Proxmox (see its own README)
 backend/    Proxmox VM code — API, database, web UI, graphs (coming soon)
-firmware/   ESP32-C3 and ESP32-S3 firmware for the tower (coming soon)
+firmware/   ESP32-S3 firmware for the tower (coming soon)
 ```
 
 ## Status
 
 - [x] Sensor and radio/wiring architecture finalized (two RS-485 hops)
 - [x] Raspberry Pi side written and installable (`interior/`)
-- [ ] ESP32-C3 / ESP32-S3 firmware for the new RS-485-based design
+- [ ] ESP32-S3 firmware for the new RS-485-based design
 - [ ] Proxmox backend (API, database, web UI, graphs, admin panel)
 - [ ] 30-day retention + email notification
 - [ ] Public subdomain + reverse proxy, deployed with the school's IT admin
