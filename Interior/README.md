@@ -20,7 +20,7 @@ install.sh  one-shot installer
 ## Install on the Raspberry Pi
 
 ```
-curl -fsSL https://raw.githubusercontent.com/Morki-Tech/MorkiMeteo/main/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/Morki-Tech/MorkiMeteo/main/Interior/install.sh | sudo bash
 ```
 
 Then:
